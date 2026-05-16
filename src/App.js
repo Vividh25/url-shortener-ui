@@ -125,37 +125,33 @@ function App() {
       </div>
 
       <div className="right-panel">
-        <div className="card">
-          <h1>All URLs</h1>
-          {allUrls.length === 0 ? (
-            <p>No URLs found.</p>
-          ) : (
-            allUrls.map(
-              (urlObj, index) => (
-                console.log(urlObj),
-                (
-                  <div key={index} className="url-card">
-                    <div className="url-info">
-                      <div className="url-text">
-                        <p>Original URL: {urlObj.originalUrl}</p>
-                        <p>
-                          Short URL:{" "}
-                          <a href={urlObj.shortUrl}>{urlObj.shortUrl}</a>
-                        </p>
-                      </div>
-
-                      <div className="del-btn">
-                        <button onClick={() => deleteUrl(urlObj.shortCode)}>
-                          Delete
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )
-              ),
-            )
-          )}
-        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Original URl</th>
+              <th>Short URL</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allUrls.map((url, index) => (
+              <tr key={index}>
+                <td>{url.originalUrl}</td>
+                <td>
+                  <a href={url.shortUrl}>{url.shortUrl}</a>
+                </td>
+                <td>
+                  <button
+                    className="delete-btn"
+                    onClick={() => deleteUrl(url.shortCode)}
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

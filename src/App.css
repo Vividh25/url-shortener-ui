@@ -159,3 +159,57 @@ button:hover {
 .url-card:last-child {
   border-bottom: none;
 }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  padding: 10px 12px;
+  color: #aaa;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f7f7f7;
+  color: #333;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+tr:hover td {
+  background: #fafafa;
+}
+
+td a {
+  color: #2d7a4f;
+  text-decoration: none;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+.delete-btn {
+  padding: 5px 10px;
+  background: #fff0f0;
+  color: #e05252;
+  border: 1px solid #fdd;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.delete-btn:hover {
+  background: #ffe0e0;
+}
